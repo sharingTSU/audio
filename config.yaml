@@ -1,0 +1,70 @@
+# OpenSLR 开源语音数据集配置文件
+# 使用确实存在的数据集：
+# - 英语: LibriSpeech (OpenSLR #12)
+# - 中文: AISHELL-1 (OpenSLR #33)
+# - 法语: Multilingual LibriSpeech French (OpenSLR #94)
+
+dataset:
+  source: "openslr"
+  use_mirror: true
+  mirror_url: "http://openslr.magicdatatech.com"
+
+languages:
+  - code: "en"
+    name: "英语"
+    samples: 350
+    openslr_id: 12
+    dataset_name: "LibriSpeech"
+    subsets:
+      - "dev-clean"
+      - "test-clean"
+      - "train-clean-100"
+    url_format: "https://www.openslr.org/resources/12/{subset}.tar.gz"
+    
+  - code: "zh-CN"
+    name: "中文"
+    samples: 350
+    openslr_id: 33
+    dataset_name: "AISHELL-1"
+    subsets:
+      - "data_aishell"
+    url_format: "https://www.openslr.org/resources/33/{subset}.tar.gz"
+    
+  - code: "fr"
+    name: "法语"
+    samples: 350
+    openslr_id: 94
+    dataset_name: "MLS_French"
+    subsets:
+      - "mls_french"
+    url_format: "https://www.openslr.org/resources/94/{subset}.tar.gz"
+
+audio:
+  min_duration: 5
+  max_duration: 30
+  total_samples: 1050
+  total_hours: 1.5
+  sample_rate: 16000
+
+formats:
+  - "wav"
+  - "mp3"
+  - "flac"
+
+paths:
+  raw_audio_dir: "./raw_audio"
+  download_dir: "./downloads"
+  output_dir: "./output"
+  cache_dir: "./cache"
+
+ffmpeg:
+  enabled: true
+  codec_mp3: "-codec:a libmp3lame -qscale:a 2"
+  codec_wav: "-codec:a pcm_s16le"
+  codec_flac: "-codec:a flac -compression_level 5"
+
+download:
+  max_workers: 4
+  chunk_size: 8192
+  resume_download: true
+  timeout: 120
