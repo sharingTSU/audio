@@ -1,4 +1,4 @@
-# OpenSLR 开源语音数据集处理工具
+# 增强版交互式语音数据集处理工具
 
 从 **OpenSLR** 下载和处理**真实的开源语音数据集**。所有使用的数据集都是**确实存在**的，可以直接下载。
 
@@ -8,18 +8,37 @@
 - ✅ **英语**: LibriSpeech (OpenSLR #12) - 确实存在
 - ✅ **中文**: AISHELL-1 (OpenSLR #33) - 确实存在  
 - ✅ **法语**: Multilingual LibriSpeech French (OpenSLR #94) - 确实存在
+- ✅ **德语**: MLS German (OpenSLR #94) - 确实存在
+- ✅ **西班牙语**: MLS Spanish (OpenSLR #94) - 确实存在
 
 这些数据集都是**真实的人类语音**，不是正弦波或模拟数据。
+
+## 🎉 新增功能（交互式增强版）
+
+### 🆕 interactive_processor.py（推荐使用）
+
+**全新的交互式界面，提供以下功能：**
+
+- ✅ **交互式配置向导** - 一步步引导用户配置参数
+- ✅ **实时进度显示** - 下载、解压、处理都有进度条
+- ✅ **彩色输出** - 不同状态用不同颜色显示
+- ✅ **用户确认机制** - 关键步骤需要用户确认
+- ✅ **错误处理和重试** - 下载失败可重试
+- ✅ **主菜单导航** - 图形化菜单选择操作
+- ✅ **快速开始模式** - 使用默认配置一键运行
+- ✅ **实时状态监控** - 显示处理进度和统计
 
 ## 功能特性
 
 - ✅ **真实语音数据** - 从 OpenSLR 下载真实的开源语音数据集
-- ✅ **多语言支持** - 英语、中文、法语
+- ✅ **多语言支持** - 英语、中文、法语、德语、西班牙语
 - ✅ **多格式转换** - wav、mp3、flac
 - ✅ **时长筛选** - 5-30秒（可配置）
 - ✅ **国内镜像加速** - 自动使用国内镜像
 - ✅ **自动解压** - 支持 tar.gz 格式
 - ✅ **生成标签文件** - lang_labels.csv
+- ✅ **交互式配置** - 图形化配置向导
+- ✅ **实时进度** - 下载和处理进度条
 
 ## 数据集信息
 
@@ -61,72 +80,185 @@ pip install -r requirements.txt
 - **Linux**: `sudo apt install ffmpeg`
 - **Mac**: `brew install ffmpeg`
 
-### 3. 查看设置说明
+### 3. 运行交互式工具（推荐）
 
 ```bash
+python interactive_processor.py
+```
+
+这会启动一个**图形化菜单界面**，提供以下选项：
+
+```
+============================================================
+  语音数据集处理工具
+============================================================
+
+欢迎使用增强版语音数据集处理工具！
+本工具支持：
+  ✅ 交互式配置参数
+  ✅ 自动下载真实语音数据集
+  ✅ 实时进度显示
+  ✅ 错误处理和重试机制
+  ✅ 多语言支持（英语、中文、法语、德语、西班牙语等）
+  ✅ 多格式转换（wav、mp3、flac）
+
+------------------------------------------------------------
+
+请选择操作：
+   1. 快速开始（使用默认配置）
+   2. 交互式配置向导
+   3. 查看当前配置
+   4. 下载数据集
+   5. 处理已下载的数据
+   6. 生成标签文件
+   7. 验证结果
+   8. 退出
+
+请选择 [1]: 
+```
+
+## 交互式功能详解
+
+### 1. 快速开始模式
+
+选择选项 **1** 后，会使用默认配置：
+- 语言：英语、中文、法语
+- 每种语言样本数：350
+- 时长范围：5-30秒
+- 输出格式：wav、mp3、flac
+
+用户可以确认是否继续，然后自动执行完整工作流。
+
+### 2. 交互式配置向导
+
+选择选项 **2** 后，会进行以下步骤：
+
+#### 步骤 1：选择语言
+```
+当前已选择: []
+
+请选择第 1 种语言：
+   1. 英语 (~700MB)
+   2. 中文 (~15GB)
+   3. 法语 (~10GB+)
+   4. 德语 (~8GB+)
+   5. 西班牙语 (~15GB+)
+   6. 完成选择
+```
+
+至少需要选择 **3种语言**。
+
+#### 步骤 2：配置音频参数
+```
+步骤 2: 配置音频参数
+
+最小时长（秒） [5]: 
+最大时长（秒） [30]: 
+```
+
+#### 步骤 3：选择输出格式
+```
+步骤 3: 选择输出格式
+
+请选择输出格式：
+   1. WAV
+   2. MP3
+   3. FLAC
+   4. 全部三种
+
+请选择 [4]: 
+```
+
+#### 步骤 4：确认配置
+```
+步骤 4: 确认配置
+
+ℹ 当前配置：
+  - 英语: 350 样本
+  - 中文: 350 样本
+  - 法语: 350 样本
+  时长范围: 5.0-30.0 秒
+  输出格式: wav, mp3, flac
+
+是否保存配置？ [Y/n]: 
+是否立即开始处理？ [Y/n]: 
+```
+
+### 3. 实时进度显示
+
+下载时显示进度条：
+```
+英语 - dev-clean: 100%|████████████████| 337M/337M [02:15<00:00, 2.49MiB/s]
+✓ 英语 - dev-clean 下载完成
+```
+
+解压时显示进度：
+```
+  解压: dev-clean.tar.gz
+解压进度: 100%|██████████████████████| 28539/28539 [00:45<00:00, 634文件/s]
+```
+
+处理时显示进度：
+```
+============================================================
+  处理语言: 英语
+============================================================
+目标样本数: 350
+时长范围: 5.0-30.0 秒
+输出格式: wav, mp3, flac
+
+共找到 1089 个音频文件
+
+开始筛选音频...
+筛选进度: 100%|██████████████████████| 350/350 [01:23<00:00,  4.22样本/s]
+```
+
+### 4. 彩色输出状态
+
+- **✓ 绿色**：成功操作
+- **⚠ 黄色**：警告信息
+- **✗ 红色**：错误信息
+- **ℹ 蓝色**：信息提示
+
+### 5. 完整工作流
+
+选择 **快速开始** 后，会自动执行以下步骤：
+
+1. **检查已下载的文件** - 检测 `downloads/` 目录中的现有文件
+2. **下载缺失的数据集** - 确认后下载缺失的文件
+3. **处理所有数据** - 解压、筛选、格式转换
+4. **生成标签文件** - 创建 `lang_labels.csv`
+5. **验证结果** - 检查完整性
+
+## 其他脚本
+
+### download_openslr.py（旧版，备用）
+
+```bash
+# 查看设置说明
 python download_openslr.py --instruction
-```
 
-### 4. 下载数据集
+# 处理已下载的数据
+python download_openslr.py --process
 
-由于数据集文件较大，建议**手动下载**后放到 `downloads/` 目录。
+# 生成标签文件
+python download_openslr.py --labels
 
-#### 下载链接
-
-**官方地址：**
-```bash
-# 英语 - LibriSpeech (较小，推荐先测试)
-wget https://www.openslr.org/resources/12/dev-clean.tar.gz -P downloads/en/
-wget https://www.openslr.org/resources/12/test-clean.tar.gz -P downloads/en/
-
-# 中文 - AISHELL-1 (较大，约15GB)
-wget https://www.openslr.org/resources/33/data_aishell.tar.gz -P downloads/zh-CN/
-
-# 法语 - MLS French (较大，约10GB+)
-wget https://www.openslr.org/resources/94/mls_french.tar.gz -P downloads/fr/
-```
-
-**国内镜像（更快）：**
-```bash
-# 英语
-wget http://openslr.magicdatatech.com/resources/12/dev-clean.tar.gz -P downloads/en/
-wget http://openslr.magicdatatech.com/resources/12/test-clean.tar.gz -P downloads/en/
-
-# 中文
-wget http://openslr.magicdatatech.com/resources/33/data_aishell.tar.gz -P downloads/zh-CN/
-
-# 法语
-wget http://openslr.magicdatatech.com/resources/94/mls_french.tar.gz -P downloads/fr/
-```
-
-#### 目录结构
-
-下载完成后，目录结构应该是：
-```
-downloads/
-├── en/
-│   ├── dev-clean.tar.gz
-│   └── test-clean.tar.gz
-├── zh-CN/
-│   └── data_aishell.tar.gz
-└── fr/
-    └── mls_french.tar.gz
-```
-
-### 5. 处理数据
-
-```bash
+# 完整流程
 python download_openslr.py --process --labels
 ```
 
-这会：
-1. 自动解压下载的压缩包
-2. 筛选时长 5-30 秒的音频
-3. 转换为 wav、mp3、flac 三种格式
-4. 生成 `lang_labels.csv` 标签文件
-5. 生成统计信息
+### download_common_voice.py（旧版，备用）
 
-### 6. 验证结果
+使用 Hugging Face 下载 Common Voice 数据集（可能已下架，不推荐）。
+
+### process_common_voice.py（旧版，备用）
+
+手动处理已下载的 Common Voice 数据集。
+
+### verify_results.py
+
+验证处理结果：
 
 ```bash
 python verify_results.py
@@ -137,8 +269,9 @@ python verify_results.py
 ```
 audio/
 ├── config.yaml              # 配置文件
-├── download_openslr.py      # 主下载脚本（推荐使用）
-├── download_common_voice.py # 旧版 Hugging Face 脚本（备用）
+├── interactive_processor.py # 增强版交互式脚本（推荐）
+├── download_openslr.py      # OpenSLR 下载脚本
+├── download_common_voice.py # Hugging Face 脚本（备用）
 ├── process_common_voice.py  # 旧版处理脚本（备用）
 ├── verify_results.py        # 结果验证脚本
 ├── requirements.txt         # Python依赖
@@ -164,37 +297,6 @@ audio/
     └── ...            # 解压的临时文件
 ```
 
-## 配置说明
-
-编辑 `config.yaml` 自定义参数：
-
-```yaml
-languages:
-  - code: "en"
-    name: "英语"
-    samples: 350      # 每种语言的样本数
-  - code: "zh-CN"
-    name: "中文"
-    samples: 350
-  - code: "fr"
-    name: "法语"
-    samples: 350
-
-audio:
-  min_duration: 5    # 最小时长（秒）
-  max_duration: 30   # 最大时长（秒）
-  total_samples: 1050  # 总样本数目标
-
-formats:
-  - "wav"
-  - "mp3"
-  - "flac"
-
-dataset:
-  use_mirror: true      # 使用国内镜像
-  mirror_url: "http://openslr.magicdatatech.com"
-```
-
 ## 输出文件说明
 
 ### lang_labels.csv
@@ -214,38 +316,9 @@ fr_def456ghi,fr
 ### statistics.txt
 
 处理统计信息，包含：
-- 数据源信息
 - 总样本数
 - 总时长
 - 各语言统计（样本数、时长、格式分布）
-
-## 命令行参数
-
-### download_openslr.py（推荐）
-
-```bash
-# 查看设置说明
-python download_openslr.py --instruction
-
-# 处理已下载的数据
-python download_openslr.py --process
-
-# 生成标签文件
-python download_openslr.py --labels
-
-# 完整流程
-python download_openslr.py --process --labels
-
-# 使用自定义配置
-python download_openslr.py --config my_config.yaml
-```
-
-### verify_results.py
-
-```bash
-# 验证处理结果
-python verify_results.py
-```
 
 ## 技术要求
 
@@ -260,10 +333,7 @@ python verify_results.py
 
 ### Q: 下载速度慢？
 
-A: 已默认启用国内镜像 `http://openslr.magicdatatech.com`。如果仍然慢：
-1. 使用下载工具（如 IDM、迅雷）手动下载
-2. 在网络稳定时段下载
-3. 先只下载英语的 `dev-clean.tar.gz` (337MB) 测试
+A: 已默认启用国内镜像 `http://openslr.magicdatatech.com`。交互式工具会显示实时下载进度，可以看到下载速度。
 
 ### Q: 数据集太大，不想全部下载？
 
@@ -273,18 +343,19 @@ A: **建议先测试英语的小数据集**：
 
 这两个文件足够提取 350 个样本进行测试。
 
+### Q: 交互式工具是否支持断点续传？
+
+A: 是的！下载功能支持断点续传。如果下载中断，重新运行时会自动从断点继续。
+
+### Q: 如何中断交互式工具？
+
+A: 按 `Ctrl+C` 可以中断当前操作，工具会询问是否退出程序。
+
 ### Q: FFmpeg 安装后仍报错？
 
 A: 确保 FFmpeg 已添加到系统 PATH：
 - Windows: 将 ffmpeg.exe 所在目录添加到环境变量 PATH
 - 重启终端使环境变量生效
-
-### Q: 样本数不够怎么办？
-
-A: 可以：
-1. 下载更多子集（如 `train-clean-100.tar.gz` 6GB）
-2. 增加 `config.yaml` 中每种语言的 `samples` 数量
-3. 检查已下载的数据集是否完整
 
 ## 许可证
 
