@@ -30,7 +30,7 @@ formats:
 paths:
   raw_audio_dir: "./raw_audio"
   download_dir: "./downloads"
-  output_dir: "./processed_audio"
+  output_dir: "./output"
 
 ffmpeg:
   enabled: true
