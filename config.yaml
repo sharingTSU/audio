@@ -1,0 +1,49 @@
+# Common Voice 数据集配置文件
+# 所有参数均可根据需要修改
+
+dataset:
+  version: "mozilla-foundation/common_voice_16_0"
+  use_huggingface: true
+
+huggingface:
+  use_mirror: true
+  mirror_url: "https://hf-mirror.com"
+  use_streaming: true
+
+languages:
+  - code: "en"
+    name: "英语"
+    samples: 350
+    hf_config: "en"
+  - code: "zh-CN"
+    name: "中文"
+    samples: 350
+    hf_config: "zh-CN"
+  - code: "fr"
+    name: "法语"
+    samples: 350
+    hf_config: "fr"
+
+audio:
+  min_duration: 5
+  max_duration: 30
+  total_samples: 1050
+  total_hours: 1.5
+  sample_rate: 48000
+
+formats:
+  - "mp3"
+  - "wav"
+  - "flac"
+
+paths:
+  raw_audio_dir: "./raw_audio"
+  download_dir: "./downloads"
+  output_dir: "./output"
+  cache_dir: "./hf_cache"
+
+ffmpeg:
+  enabled: true
+  codec_mp3: "-codec:a libmp3lame -qscale:a 2"
+  codec_wav: "-codec:a pcm_s16le"
+  codec_flac: "-codec:a flac -compression_level 5"
