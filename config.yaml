@@ -1,0 +1,39 @@
+# Common Voice 数据集配置文件
+# 所有参数均可根据需要修改
+
+dataset:
+  version: "cv-corpus-25.0"
+  base_url: "https://mozilla-commonvoice.s3.amazonaws.com/releases/expanded"
+
+languages:
+  - code: "en"
+    name: "英语"
+    samples: 350
+  - code: "zh-CN"
+    name: "中文"
+    samples: 350
+  - code: "fr"
+    name: "法语"
+    samples: 350
+
+audio:
+  min_duration: 5
+  max_duration: 30
+  total_samples: 1050
+  total_hours: 1.5
+
+formats:
+  - "mp3"
+  - "wav"
+  - "flac"
+
+paths:
+  raw_audio_dir: "./raw_audio"
+  download_dir: "./downloads"
+  output_dir: "./output"
+
+ffmpeg:
+  enabled: true
+  codec_mp3: "-codec:a libmp3lame -qscale:a 2"
+  codec_wav: "-codec:a pcm_s16le"
+  codec_flac: "-codec:a flac -compression_level 5"
