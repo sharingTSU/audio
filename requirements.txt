@@ -1,8 +1,6 @@
 pyyaml>=5.0
-pandas>=1.0
-mutagen>=1.40
-datasets>=2.0
-huggingface_hub>=0.10
+requests>=2.20
+tqdm>=4.0
 soundfile>=0.12
-librosa>=0.9
 numpy>=1.20
+mutagen>=1.40
