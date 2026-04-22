@@ -1,36 +1,46 @@
 # Common Voice 数据集处理工具
 
-从开源语音数据集 Common Voice 获取并处理语音文件的完整工具集。
+从开源语音数据集 Common Voice 获取并处理真实语音文件的完整工具集。
+
+## ⚠️ 重要说明
+
+**本工具使用 Hugging Face Datasets 下载真实的 Common Voice 语音数据**，不是模拟数据。数据包含：
+- ✅ 真实人类语音（英语、中文、法语等）
+- ✅ 正常的语音内容（不是正弦波噪声）
+- ✅ 符合 Common Voice 官方许可协议
 
 ## 功能特性
 
+- ✅ **真实语音数据** - 从 Hugging Face 下载真实的 Common Voice 数据集
 - ✅ 支持多种语言（默认：英语、中文、法语）
 - ✅ 支持多种音频格式（mp3、wav、flac）
 - ✅ 音频时长筛选（5-30秒）
 - ✅ 自动格式转换（使用 FFmpeg）
 - ✅ 生成语言标签文件
+- ✅ 国内镜像加速下载
 - ✅ 完整的统计信息
 
-## 目录结构
-
-```
-audio/
-├── config.yaml              # 配置文件
-├── process_common_voice.py   # 主处理脚本
-├── generate_mock_data.py   # 模拟数据生成脚本（测试用）
-├── verify_results.py      # 结果验证脚本
-├── requirements.txt      # Python依赖
-├── downloads/            # 下载的压缩包存放目录
-├── raw_audio/          # 处理后的原始音频目录
-│   ├── en/            # 英语音频
-│   ├── zh-CN/         # 中文音频
-│   └── fr/            # 法语音频
-└── output/           # 输出目录
-    ├── lang_labels.csv  # 语言标签文件
-    └── statistics.txt   # 统计信息
-```
-
 ## 快速开始
+
+### 0. 前置准备
+
+#### 创建 Hugging Face 账号（免费）
+
+1. 访问 https://huggingface.co/join 注册账号
+2. 验证邮箱
+
+#### 同意 Common Voice 使用条款
+
+1. 访问 https://huggingface.co/datasets/mozilla-foundation/common_voice_16_0
+2. 点击 **Access repository** 按钮
+3. 接受使用条款
+
+#### 获取 Hugging Face Token
+
+1. 访问 https://huggingface.co/settings/tokens
+2. 点击 **Create new token**
+3. 选择 **read** 权限
+4. 复制生成的 token
 
 ### 1. 安装依赖
 
@@ -38,59 +48,95 @@ audio/
 pip install -r requirements.txt
 ```
 
-### 2. 安装 FFmpeg
+### 2. 安装 FFmpeg（用于 MP3 格式）
 
-格式转换需要 FFmpeg：
-- Windows: 从 https://ffmpeg.org/download.html 下载并添加到 PATH
-- Linux: `sudo apt install ffmpeg`
-- Mac: `brew install ffmpeg`
+- **Windows**: 从 https://ffmpeg.org/download.html 下载，解压后将 `bin` 目录添加到系统 PATH
+- **Linux**: `sudo apt install ffmpeg`
+- **Mac**: `brew install ffmpeg`
 
-### 3. 方式一：使用真实 Common Voice 数据
+### 3. 登录 Hugging Face
 
-#### 步骤 1: 查看下载说明
+#### 方法一：使用环境变量（推荐）
 
-```bash
-python process_common_voice.py --instruction
+Windows PowerShell:
+```powershell
+$env:HF_TOKEN = "你的token"
 ```
 
-#### 步骤 2: 手动下载数据集
-
-访问 https://commonvoice.mozilla.org/datasets，下载以下语言的数据集：
-- 英语 (en)
-- 中文 (zh-CN)
-- 法语 (fr)
-
-将下载的 `.tar.gz` 文件放到 `downloads/` 目录。
-
-#### 步骤 3: 解压数据
-
-```bash
-python process_common_voice.py --extract
+Windows CMD:
+```cmd
+set HF_TOKEN=你的token
 ```
 
-#### 步骤 4: 处理数据
-
+Linux/Mac:
 ```bash
-python process_common_voice.py --process
+export HF_TOKEN="你的token"
 ```
 
-### 4. 方式二：使用模拟数据（快速测试）
+#### 方法二：使用 huggingface-cli 登录
 
 ```bash
-python generate_mock_data.py
+huggingface-cli login
+# 输入你的 token
 ```
 
-这会生成符合要求的模拟音频数据，用于测试整个流程。
+### 4. 查看设置说明
 
-### 5. 验证结果
+```bash
+python download_common_voice.py --instruction
+```
+
+### 5. 检查登录状态
+
+```bash
+python download_common_voice.py --check
+```
+
+### 6. 下载数据集
+
+```bash
+python download_common_voice.py --download
+```
+
+这会：
+1. 下载英语、中文、法语各约 350 个样本
+2. 自动筛选时长 5-30 秒的音频
+3. 自动转换为 mp3、wav、flac 三种格式
+4. 生成标签文件和统计信息
+
+### 7. 验证结果
 
 ```bash
 python verify_results.py
 ```
 
+## 目录结构
+
+```
+audio/
+├── config.yaml              # 配置文件
+├── download_common_voice.py   # 主下载脚本（推荐使用）
+├── process_common_voice.py    # 旧版处理脚本（备用）
+├── verify_results.py         # 结果验证脚本
+├── requirements.txt          # Python依赖
+├── README.md                # 本文档
+├── raw_audio/               # 处理后的音频目录
+│   ├── en/                 # 英语音频
+│   │   ├── en_xxx.mp3
+│   │   ├── en_xxx.wav
+│   │   └── en_xxx.flac
+│   ├── zh-CN/             # 中文音频
+│   └── fr/                # 法语音频
+├── output/                 # 输出目录
+│   ├── lang_labels.csv    # 语言标签文件
+│   └── statistics.txt     # 统计信息
+├── downloads/             # 下载的临时文件
+└── hf_cache/             # Hugging Face 缓存
+```
+
 ## 配置说明
 
-编辑 `config.yaml` 可以自定义参数：
+编辑 `config.yaml` 自定义参数：
 
 ```yaml
 languages:
@@ -107,13 +153,17 @@ languages:
 audio:
   min_duration: 5    # 最小时长（秒）
   max_duration: 30   # 最大时长（秒）
-  total_samples: 1050  # 总样本数
-  total_hours: 1.5      # 总时长要求
+  total_samples: 1050  # 总样本数目标
 
 formats:
   - "mp3"
   - "wav"
   - "flac"
+
+huggingface:
+  use_mirror: true      # 使用国内镜像加速
+  mirror_url: "https://hf-mirror.com"
+  use_streaming: true   # 流式下载（无需先下载整个数据集）
 ```
 
 ## 输出文件说明
@@ -124,9 +174,9 @@ formats:
 
 ```csv
 audio_id,lang
-en_000000_1234,en
-zh-CN_000000_5678,zh-CN
-fr_000000_9012,fr
+en_abc123def,en
+zh-CN_xyz789abc,zh-CN
+fr_def456ghi,fr
 ```
 
 - `audio_id`: 音频文件名（不含扩展名）
@@ -135,43 +185,31 @@ fr_000000_9012,fr
 ### statistics.txt
 
 处理统计信息，包含：
+- 数据源信息
 - 总样本数
 - 总时长
-- 各语言统计
-- 各格式分布
+- 各语言统计（样本数、时长、格式分布）
+- 配置信息
 
 ## 命令行参数
 
-### process_common_voice.py
+### download_common_voice.py（推荐）
 
 ```bash
-# 查看下载说明
-python process_common_voice.py --instruction
+# 查看设置说明
+python download_common_voice.py --instruction
 
-# 检查下载状态
-python process_common_voice.py --check
+# 检查登录状态
+python download_common_voice.py --check
 
-# 解压数据
-python process_common_voice.py --extract
+# 下载数据集
+python download_common_voice.py --download
 
-# 处理数据
-python process_common_voice.py --process
-
-# 完整流程
-python process_common_voice.py --extract --process
+# 仅生成标签（需要已下载数据）
+python download_common_voice.py --labels
 
 # 使用自定义配置
-python process_common_voice.py --config my_config.yaml
-```
-
-### generate_mock_data.py
-
-```bash
-# 生成模拟数据
-python generate_mock_data.py
-
-# 使用自定义配置
-python generate_mock_data.py --config my_config.yaml
+python download_common_voice.py --config my_config.yaml
 ```
 
 ### verify_results.py
@@ -183,79 +221,97 @@ python verify_results.py
 
 ## 技术要求
 
-- Python 3.7+
-- FFmpeg（用于格式转换）
-- 磁盘空间：根据数据集大小而定（建议至少 10GB）
-
-## Common Voice 数据集说明
-
-Common Voice 是 Mozilla 主导的开源语音数据集项目：
-- 官网：https://commonvoice.mozilla.org
-- 支持 286+ 种语言
-- 总时长超过 35,000 小时
-- 采用 MPL 2.0 开源协议
-
-### 数据集结构
-
-下载的数据集压缩包包含：
-```
-[lang.tar.gz/
-├── clips/              # 音频文件（MP3格式）
-├── validated.tsv       # 已验证数据
-├── train.tsv          # 训练集
-├── test.tsv           # 测试集
-├── dev.tsv            # 开发集
-└── ...
-```
+- **Python**: 3.8+
+- **FFmpeg**: 用于 MP3 格式转换
+- **Hugging Face 账号**: 免费注册
+- **磁盘空间**: 建议至少 10GB（实际取决于样本数）
+- **内存**: 建议 8GB+
 
 ## 常见问题
 
-### Q: 下载速度慢怎么办？
+### Q: 下载速度慢？
 
-A: Common Voice 数据集较大，建议：
-1. 使用下载工具支持断点续传
-2. 选择较新版本的数据集（通常更稳定）
-3. 考虑使用模拟数据先测试流程
+A: 已默认启用国内镜像 `https://hf-mirror.com`。如果仍然慢，可以：
+1. 检查网络连接
+2. 在网络稳定时段下载
+3. 减少 `samples` 数量先测试
+
+### Q: 提示 "gated repository" 或访问被拒绝？
+
+A: 请确保：
+1. 已注册 Hugging Face 账号
+2. 已访问 https://huggingface.co/datasets/mozilla-foundation/common_voice_16_0 
+3. 已点击 **Access repository** 并接受条款
+4. 已设置 `HF_TOKEN` 环境变量或使用 `huggingface-cli login`
 
 ### Q: FFmpeg 安装后仍报错？
 
 A: 确保 FFmpeg 已添加到系统 PATH：
 - Windows: 将 ffmpeg.exe 所在目录添加到环境变量 PATH
-- 或在 `config.yaml` 中可以自定义 FFmpeg 路径（如需）
+- 重启终端使环境变量生效
+
+### Q: 下载中断后如何继续？
+
+A: 直接重新运行脚本：
+```bash
+python download_common_voice.py --download
+```
+
+已下载的文件会被保留，新文件会追加下载。
 
 ### Q: 样本数不够怎么办？
 
 A: 可以：
 1. 增加 `config.yaml` 中每种语言的 `samples` 数量
 2. 添加更多语言
-3. 检查 `validated.tsv` 中的数据量是否足够
+3. 检查 Common Voice 对应语言的数据量是否足够
 
-## 标签文件示例
+## Common Voice 数据集说明
 
-处理完成后，`raw_audio/` 目录结构：
-```
-raw_audio/
-├── en/
-│   ├── en_000000_1234.mp3
-│   ├── en_000001_5678.wav
-│   └── ...
-├── zh-CN/
-│   ├── zh-CN_000000_9012.flac
-│   └── ...
-└── fr/
-    └── ...
+Common Voice 是 Mozilla 主导的开源语音数据集项目：
+- **官网**: https://commonvoice.mozilla.org
+- **支持语言**: 286+ 种
+- **总时长**: 超过 35,000 小时
+- **许可证**: Mozilla Public License 2.0
+
+### 数据集版本
+
+本工具默认使用 `common_voice_16_0`，可以在 `config.yaml` 中修改：
+```yaml
+dataset:
+  version: "mozilla-foundation/common_voice_16_0"
 ```
 
-`lang_labels.csv` 示例：
-```csv
-audio_id,lang
-en_000000_1234,en
-en_000001_5678,en
-zh-CN_000000_9012,zh-CN
-fr_000000_3456,fr
-```
+其他可用版本：
+- `mozilla-foundation/common_voice_13_0`
+- `mozilla-foundation/common_voice_11_0`
+- 等等
 
 ## 许可证
 
-本工具采用 MIT 许可证。
-Common Voice 数据集采用 Mozilla Public License 2.0。
+### 本工具代码
+
+MIT License
+
+### Common Voice 数据集
+
+Mozilla Public License 2.0
+
+使用数据集时请遵循：
+- 引用相关论文（如用于学术研究）
+- 遵守数据使用条款
+- 不用于非法目的
+
+## 引用
+
+如果在学术研究中使用 Common Voice 数据集，请引用：
+
+```bibtex
+@inproceedings{commonvoice:2020,
+  author = {Ardila, R. and Branson, M. and Davis, K. and Henretty, M. and Kohler, M. and Meyer, J. and Morais, R. and Saunders, L. and Tyers, F. M. and Weber, G.},
+  title = {Common Voice: A Massively-Multilingual Speech Corpus},
+  booktitle = {Proceedings of the 12th Conference on Language Resources and Evaluation (LREC 2020)},
+  pages = {4211--4215},
+  year = 2020
+}
+```

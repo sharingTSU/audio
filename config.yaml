@@ -2,25 +2,34 @@
 # 所有参数均可根据需要修改
 
 dataset:
-  version: "cv-corpus-25.0"
-  base_url: "https://mozilla-commonvoice.s3.amazonaws.com/releases/expanded"
+  version: "mozilla-foundation/common_voice_16_0"
+  use_huggingface: true
+
+huggingface:
+  use_mirror: true
+  mirror_url: "https://hf-mirror.com"
+  use_streaming: true
 
 languages:
   - code: "en"
     name: "英语"
     samples: 350
+    hf_config: "en"
   - code: "zh-CN"
     name: "中文"
     samples: 350
+    hf_config: "zh-CN"
   - code: "fr"
     name: "法语"
     samples: 350
+    hf_config: "fr"
 
 audio:
   min_duration: 5
   max_duration: 30
   total_samples: 1050
   total_hours: 1.5
+  sample_rate: 48000
 
 formats:
   - "mp3"
@@ -31,6 +40,7 @@ paths:
   raw_audio_dir: "./raw_audio"
   download_dir: "./downloads"
   output_dir: "./output"
+  cache_dir: "./hf_cache"
 
 ffmpeg:
   enabled: true
